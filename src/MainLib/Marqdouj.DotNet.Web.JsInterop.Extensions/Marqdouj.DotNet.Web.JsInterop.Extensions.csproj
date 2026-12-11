@@ -8,7 +8,7 @@
     <GeneratePackageOnBuild>True</GeneratePackageOnBuild>
     <PackageIcon>DMNuGet.png</PackageIcon>
     <PackageReadmeFile>README.md</PackageReadmeFile>
-    <Version>11.0.0</Version>
+    <Version>11.1.0</Version>
     <Title>Blazor JSInterop Extensions</Title>
     <PackageProjectUrl>https://github.com/marqdouj/dotnet.web.jsinterop.extensions</PackageProjectUrl>
     <PackageTags>Blazor JSInterop</PackageTags>
@@ -25,7 +25,7 @@
   </ItemGroup>
 
   <ItemGroup>
-    <PackageReference Include="Microsoft.AspNetCore.Components.Web" Version="11.0.0" />
+    <PackageReference Include="Microsoft.AspNetCore.Components.Web" Version="11.0.1" />
   </ItemGroup>
 
   <ItemGroup>

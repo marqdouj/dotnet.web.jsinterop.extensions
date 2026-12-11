@@ -17,6 +17,11 @@ namespace Sandbox
             await moduleTask.InvokeVoidAsyncTC("throwError");
         }
 
+        public async ValueTask<string> GetBrowserInfo()
+        {
+            return await moduleTask.InvokeAsyncTC<string>("getBrowserInfo");
+        }
+
         public async ValueTask DisposeAsync()
         {
             await moduleTask.DisposeAsync();

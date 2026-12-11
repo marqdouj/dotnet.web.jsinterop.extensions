@@ -1,0 +1,43 @@
+﻿@page "/jsruntimetasks"
+@inject IJSRuntime JSRuntime
+@inject ILogger<JSRunTimeTasks> Logger
+@inject INotificationService ToastService
+
+<PageTitle>JSRuntime Tasks</PageTitle>
+
+<DemoPage Title="JSRuntime Tasks">
+    <SummaryContent>
+        <FluentText As="TextTag.Paragraph">
+            This page demonstrates JSRuntime Task Extensions.
+        </FluentText>
+    </SummaryContent>
+    <ChildContent>
+        <Toolbar>
+            <FluentButton IconStart="@(new Icons.Regular.Size20.ErrorCircle())" Title="Simulate an error being thrown in JavaScript" OnClick="@ThrowError">Throw Error</FluentButton>
+        </Toolbar>
+
+        <FluentText As="TextTag.Paragraph">
+            Click the <code>Throw Error</code> button above to simulate an error being thrown in JavaScript. The error will be caught and logged, and a toast notification will be displayed with the error message.
+            <br /><br>
+            <strong>Message</strong>:  <code>@errorMessage</code>
+        </FluentText>
+    </ChildContent>
+</DemoPage>
+
+@code {
+    private string errorMessage = string.Empty;
+
+    private async Task ThrowError()
+    {
+        try
+        {
+            await JSRuntime.ThrowError();
+        }
+        catch (Exception ex)
+        {
+            errorMessage = ex.Message;
+            Logger.LogError(ex, null);
+            await ToastService.ShowError(ex.Message);
+        }
+    }
+}

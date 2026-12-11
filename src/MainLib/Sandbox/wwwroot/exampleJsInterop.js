@@ -8,3 +8,7 @@ export function showPrompt(message) {
 export function throwError() {
     throw new Error("An error occurred in the JavaScript module");
 }
+
+export function getBrowserInfo() {
+    return `Browser: ${navigator.userAgent}`;
+}
